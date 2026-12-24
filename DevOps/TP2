@@ -1,22 +1,39 @@
 1 Prise en main de Jenkins
 
 1. Pourquoi est-il nécessaire que Jenkins puisse communiquer avec VM-K8s et VM-Registry?
-Jenkins doit communiquer avec VM-K8s pour pouvoir déployer automatiquement l'application sur Kubernetes.
-Il doit aussi accéder à VM-Registry pour publier les images Docker qu'il construit
+  Jenkins doit communiquer avec VM-K8s pour pouvoir déployer automatiquement l'application sur Kubernetes.
+  Il doit aussi accéder à VM-Registry pour publier les images Docker qu'il construit
 2. Quel est le rôle de Jenkins dans la chaîne CI/CD?
-Jenkins permet d'automatiser les différentes étapes : récupérer le code depuis Git,
-construire les images Docker, les publier sur le Registry et déployer l'application sur Kubernetes
+  Jenkins permet d'automatiser les différentes étapes : récupérer le code depuis Git,
+  construire les images Docker, les publier sur le Registry et déployer l'application sur Kubernetes
 
 2 Construire le pipeline CI
 
 1. Quelles opérations réalisées manuellement dans le TP1 ont été automatisées par Jenkins?
-Jenkins automatise la récupération du code depuis Git, la construction des images Docker et l'exécution des différentes étapes du processus.
-On n'a donc plus besoin de faire ces opérations manuellement
+  Jenkins automatise la récupération du code depuis Git, la construction des images Docker et l'exécution des différentes étapes du processus.
+  On n'a donc plus besoin de faire ces opérations manuellement
 2. Votre pipeline comporte plusieurs étapes. Que se passe-t-il si la construction de l’image
 calculator-sub échoue?
-Si la construction de calculator-sub échoue, le pipeline s'arrête à cette étape.
-Les étapes suivantes ne seront pas exécutées et le build sera marqué comme échoué
+  Si la construction de calculator-sub échoue, le pipeline s'arrête à cette étape.
+  Les étapes suivantes ne seront pas exécutées et le build sera marqué comme échoué
 3. Le Webhook GitHub est la méthode la plus utilisée en entreprise dans une chaîne CI. Quelles
 opérations devriez-vous faire pour la mettre en place dans votre architecture?
-Il faudrait rendre le serveur Jenkins accessible depuis Internet, puis configurer un webhook dans les paramètres du dépôt GitHub avec l'URL de Jenkins.
-Ainsi, chaque nouveau push sur GitHub déclencherait automatiquement le pipeline.
+  Il faudrait rendre le serveur Jenkins accessible depuis Internet, puis configurer un webhook dans les paramètres du dépôt GitHub avec l'URL de Jenkins.
+  Ainsi, chaque nouveau push sur GitHub déclencherait automatiquement le pipeline.
+
+3 Continuous Delivery / Deployment
+
+1. Pourquoi Jenkins doit-il disposer d’un accès à l’API Kubernetes?
+  Pour pouvoir communiquer avec le cluster Kubernetes et exécuter automatiquement les commandes de déploiement, comme kubectl apply.
+2. Quelles étapes du job Jenkins correspondent à la CI, et lesquelles correspondent à la CD?
+  La CI correspond à la récupération du code et à la construction des images Docker.
+  La CD correspond à la publication des images sur le Registry et au déploiement de l'application sur Kubernetes
+3. Quel est le parcours d’une modification du code source depuis le "git push" jusqu’à l’applica
+tion Calculator? Pour chaque étape, indiquez l’outil ou la technologie qui intervient.
+  1. GitHub : le développeur pousse ses modifications avec git push.
+  2. Jenkins : détecte les modifications grâce au polling et lance le pipeline.
+  3. Git : Jenkins récupère le nouveau code source.
+  4. Docker : les images des différents microservices sont construites.
+  5. Docker Registry : les images sont publiées sur le Registry.
+  6. Kubernetes : Jenkins applique les manifestes avec kubectl apply pour mettre à jour l'application.
+  7. Application Calculator : la nouvelle version est déployée et disponible sur le cluster.
